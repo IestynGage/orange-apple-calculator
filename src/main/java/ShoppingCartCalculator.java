@@ -17,12 +17,14 @@ public class ShoppingCartCalculator {
     priceLookup.put("orange", 0.60f);
   }
 
-  public void addItem(final String newItem) {
-    if (!subTotals.containsKey(newItem)) {
-      throw new RuntimeException("Can not add item");
-    }
+  public void addItem(final List<String> newItems) {
+    for (var newItem: newItems) {
+      if (!subTotals.containsKey(newItem)) {
+        throw new RuntimeException("Can not add item");
+      }
 
-    subTotals.computeIfPresent(newItem, (k, v) -> v + 1);
+      subTotals.computeIfPresent(newItem, (k, v) -> v + 1);
+    }
   }
 
   public float getCartTotal() {
