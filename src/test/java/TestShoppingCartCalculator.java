@@ -8,27 +8,37 @@ import org.junit.jupiter.api.Test;
 class TestShoppingCartCalculator {
 
   @Test
-  public void canTotalApples() {
+  public void canTotalSingleApple() {
     var cart = new ShoppingCartCalculator();
     cart.addItem(List.of("apple"));
-    assertEquals(cart.getCartTotal(), 0.60f);
+    assertEquals(0.60f, cart.getCartTotal());
   }
 
   @Test
-  public void canTotalSingleOranges() {
+  public void canTotalAppleDeal() {
     var cart = new ShoppingCartCalculator();
-    cart.addItem(List.of("orange"));
-    assertEquals(cart.getCartTotal(), 0.25f);
+    cart.addItem(List.of("apple", "apple"));
+    assertEquals(0.60f, cart.getCartTotal());
+  }
+
+  @Test
+  public void canTotalSingleOrange() {
+    var cart = new ShoppingCartCalculator();
+    cart.addItem(List.of("orange", "orange", "orange"));
+    assertEquals(0.5f, cart.getCartTotal());
   }
 
   @Test
   public void canTotalSeveralItems() {
     var cart = new ShoppingCartCalculator();
     cart.addItem(List.of(
+            "orange","apple","orange",
             "orange","apple","apple",
-            "orange","apple","apple"
+            "orange"
     ));
-    assertEquals(cart.getCartTotal(), 2.9f);
+    var orangeCosts = 0.75f;
+    var appleCosts = 1.20f;
+    assertEquals(orangeCosts + appleCosts, cart.getCartTotal());
   }
 
   @Test
