@@ -1,42 +1,39 @@
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.function.Function;
+
+import items.AppleItem;
+import items.OrangeItem;
+import items.ShopItem;
 
 public class ShoppingCartCalculator {
 
-  private LinkedHashMap<String, Integer> subTotals;
-  private LinkedHashMap<String, Function<Integer, Float>>  priceLookup;
+  private final LinkedHashMap<String, Integer> itemAmounts;
+  private final LinkedHashMap<String, ShopItem> itemLookup;
 
   public ShoppingCartCalculator() {
-    subTotals = new LinkedHashMap<>();
-    priceLookup = new LinkedHashMap<>();
-    subTotals.put("apple", 0);
-    priceLookup.put("apple", (amount) -> {
-      var deals = Math.floor((double) amount / 2);
-      var total = ((float) (deals + amount % 2)) * 0.6f;
-      return total;
-    });
-    subTotals.put("orange", 0);
-    priceLookup.put("orange", (amount) -> {
-      var deals = Math.floor((double) amount / 3) * 2;
-      var total = ((float) (deals + amount % 3)) * 0.25f;
-      return total;
-    });
+    itemAmounts = new LinkedHashMap<>();
+
+    itemLookup = new LinkedHashMap<>();
+    var apple = new AppleItem();
+    var orange = new OrangeItem();
+    apple.addItemToLookup(itemLookup);
+    orange.addItemToLookup(itemLookup);
   }
 
   public void addItem(final List<String> newItems) {
     for (var newItem: newItems) {
-      if (!subTotals.containsKey(newItem)) {
-        throw new RuntimeException("Can not add item");
+      if (!itemLookup.containsKey(newItem)) {
+        throw new RuntimeException("Item does not exists.");
       }
 
-      subTotals.computeIfPresent(newItem, (k, v) -> v + 1);
+      itemAmounts.computeIfPresent(newItem, (k, v) -> v + 1);
+      itemAmounts.putIfAbsent(newItem, 1);
     }
   }
 
   public float getCartTotal() {
-    return subTotals.entrySet().stream()
-        .map((entry) -> priceLookup.get(entry.getKey()).apply(entry.getValue()))
+    return itemAmounts.entrySet().stream()
+        .map((entry) -> itemLookup.get(entry.getKey()).getCostOfAllItems(entry.getValue()))
         .reduce(Float::sum)
         .orElseThrow(() -> new RuntimeException("Error totalling all items"));
   }
