@@ -12,9 +12,9 @@ public class ShoppingCartCalculator {
     subTotals = new LinkedHashMap<>();
     priceLookup = new LinkedHashMap<>();
     subTotals.put("apple", 0);
-    priceLookup.put("apple", 0.25f);
+    priceLookup.put("apple", 0.60f);
     subTotals.put("orange", 0);
-    priceLookup.put("orange", 0.60f);
+    priceLookup.put("orange", 0.25f);
   }
 
   public void addItem(final List<String> newItems) {
