@@ -1,13 +1,16 @@
 package items;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+
 public class AppleItem implements ShopItem {
 
-  private float COST_PER_APPLE = 0.6f;
+  private final BigDecimal COST_PER_APPLE = new BigDecimal("0.6");
 
   @Override
-  public Float getCostOfAllItems(final Integer amount) {
+  public BigDecimal getCostOfAllItems(final Integer amount) {
     var deals = Math.floor((double) amount / 2);
-    return ((float) (deals + amount % 2)) * COST_PER_APPLE;
+    return COST_PER_APPLE.multiply(BigDecimal.valueOf( (deals + amount % 2))).setScale(2, RoundingMode.DOWN);
   }
 
   @Override

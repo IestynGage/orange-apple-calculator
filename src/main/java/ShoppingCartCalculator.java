@@ -1,3 +1,4 @@
+import java.math.BigDecimal;
 import java.util.LinkedHashMap;
 import java.util.List;
 
@@ -23,7 +24,7 @@ public class ShoppingCartCalculator {
   public void addItem(final List<String> newItems) {
     for (var newItem: newItems) {
       if (!itemLookup.containsKey(newItem)) {
-        throw new RuntimeException("Item does not exists.");
+        throw new RuntimeException("Item " + newItem + " does not exists.");
       }
 
       itemAmounts.computeIfPresent(newItem, (k, v) -> v + 1);
@@ -31,10 +32,10 @@ public class ShoppingCartCalculator {
     }
   }
 
-  public float getCartTotal() {
+  public BigDecimal getCartTotal() {
     return itemAmounts.entrySet().stream()
         .map((entry) -> itemLookup.get(entry.getKey()).getCostOfAllItems(entry.getValue()))
-        .reduce(Float::sum)
+        .reduce(BigDecimal::add)
         .orElseThrow(() -> new RuntimeException("Error totalling all items"));
   }
 }

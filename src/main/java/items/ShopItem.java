@@ -1,11 +1,11 @@
 package items;
 
+import java.math.BigDecimal;
 import java.util.LinkedHashMap;
-import java.util.function.Function;
 
 public interface ShopItem {
 
-  Float getCostOfAllItems(final Integer amount);
+  BigDecimal getCostOfAllItems(final Integer amount);
 
   String getName();
 
